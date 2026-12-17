@@ -4,53 +4,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siddhesh — Web Developer</title>
-<meta name="description" content="Siddhesh builds fast, mobile-first web apps. Live projects: VIRALCUT AI, ClipForge, SidStore.">
+<meta name="description" content="Siddhesh builds fast, mobile-first web apps. Live projects: VIRALCUT AI, ClipForge, SidStore, Expense Tracker, Habit Tracker, AI Prompt Library.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:title" content="Siddhesh — Web Developer">
+<meta property="og:description" content="Fast, mobile-first web apps that ship. Every project is live — click and try it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddhesh3586.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1a15'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23e8dcc4' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='50' cy='46' r='4' fill='%23c2521e'/%3E%3C/svg%3E">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#09090b;color:#f4f4f5;line-height:1.6}
-  .wrap{max-width:880px;margin:0 auto;padding:24px 20px 64px}
-  header{padding:56px 0 32px}
-  .badge{display:inline-block;background:#1e1b4b;color:#a5b4fc;border:1px solid #3730a3;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em}
-  h1{font-size:clamp(36px,7vw,56px);line-height:1.1;margin:18px 0 10px}
-  h1 span{background:linear-gradient(90deg,#8b5cf6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:#a1a1aa;font-size:18px;max-width:620px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
-  .btn-primary{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}
-  .btn-ghost{border:1px solid #3f3f46;color:#e4e4e7}
-  h2{font-size:26px;margin:44px 0 18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .card{background:#131316;border:1px solid #27272a;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-  .card:hover{border-color:#7c3aed}
-  .icon{font-size:30px}
-  .card h3{font-size:20px}
-  .card p{color:#a1a1aa;font-size:15px;flex:1}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --paper:#f4efe6;--card:#fbf8f1;--ink:#1d1a15;--muted:#6f675a;--line:#e2d9c8;
+    --terra:#c2521e;--terra-soft:#f6e3d6;--olive:#5c6647;--gold:#b07d2b;
+    --shadow:0 1px 2px rgba(29,26,21,.05),0 16px 36px -16px rgba(29,26,21,.22);
+    --spring:cubic-bezier(.22,1.36,.36,1);--ease:cubic-bezier(.32,.72,.24,1);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  /* paper grain + slow drifting warm light */
+  body::before{content:"";position:fixed;inset:-40%;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 14% 6%,rgba(194,82,30,.13),transparent 65%),
+      radial-gradient(560px 400px at 90% 18%,rgba(176,125,43,.14),transparent 65%),
+      radial-gradient(520px 520px at 55% 95%,rgba(92,102,71,.10),transparent 65%);
+    animation:drift 28s ease-in-out infinite alternate}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes drift{from{transform:translate3d(-2%,-1%,0) rotate(0deg)}to{transform:translate3d(2%,2%,0) rotate(4deg)}}
+  ::selection{background:var(--terra);color:#fff7ee}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+  /* scroll progress hairline */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:20;transform-origin:0 50%;
+    transform:scaleX(0);background:linear-gradient(90deg,var(--terra),var(--gold))}
+
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px 64px}
+  .reveal{opacity:0;transform:translateY(28px) scale(.99);
+    transition:opacity .8s var(--ease),transform .8s var(--spring)}
+  .reveal.in{opacity:1;transform:none}
+
+  header{padding:64px 0 8px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--terra);
+    border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+    letter-spacing:.14em;box-shadow:var(--shadow)}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olive);
+    animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;
+    font-size:clamp(38px,7.5vw,62px);line-height:1.08;letter-spacing:-.015em;margin:22px 0 14px}
+  h1 .name{position:relative;white-space:nowrap;color:var(--terra);font-style:italic}
+  h1 .name::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:5px;border-radius:3px;
+    background:var(--gold);opacity:.45;transform-origin:0 50%;animation:underline 1.1s var(--spring) .5s both}
+  @keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .sub{color:var(--muted);font-size:18px;max-width:620px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{position:relative;overflow:hidden;display:inline-block;padding:13px 24px;border-radius:14px;
+    font-weight:650;text-decoration:none;font-size:15px;
+    transition:transform .45s var(--spring),box-shadow .35s var(--ease),border-color .3s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn:active{transform:scale(.96)}
+  .btn-primary{background:var(--ink);color:#f7efdd;box-shadow:0 14px 28px -12px rgba(29,26,21,.55)}
+  .btn-primary:hover{box-shadow:0 20px 34px -12px rgba(29,26,21,.5)}
+  .btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(247,239,221,.35),transparent);
+    transform:skewX(-18deg);transition:left .7s var(--ease)}
+  .btn-primary:hover::after{left:120%}
+  .btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--terra)}
+
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 22px;
+    min-width:140px;box-shadow:var(--shadow);transition:transform .45s var(--spring)}
+  .stat:hover{transform:translateY(-4px) rotate(-.6deg)}
+  .stat b{display:block;font-family:Georgia,serif;font-size:32px;line-height:1;color:var(--terra)}
+  .stat span{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.03em}
+
+  h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:30px;margin:56px 0 6px;
+    display:flex;align-items:center;gap:14px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .section-note{color:var(--muted);font-size:15px;margin-bottom:20px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+  .card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);
+    transition:transform .5s var(--spring),border-color .35s,box-shadow .4s var(--ease)}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:4px;
+    background:linear-gradient(90deg,var(--terra),var(--gold));
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--spring)}
+  .card:hover{transform:translateY(-6px);border-color:#d8c9ab;
+    box-shadow:0 24px 44px -18px rgba(29,26,21,.32)}
+  .card:hover::before{transform:scaleX(1)}
+  .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;
+    background:var(--terra-soft);border:1px solid #ecd9c6;
+    transition:transform .5s var(--spring)}
+  .card:hover .icon{transform:rotate(-7deg) scale(1.08)}
+  .card h3{font-family:Georgia,serif;font-weight:600;font-size:21px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:15px;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{background:#1f1f23;color:#d4d4d8;font-size:12px;padding:3px 10px;border-radius:999px}
-  .links{display:flex;gap:14px;font-size:14px;font-weight:600}
-  .links a{color:#38bdf8;text-decoration:none}
-  .skills{display:flex;flex-wrap:wrap;gap:8px}
-  .skills span{background:#131316;border:1px solid #27272a;padding:8px 16px;border-radius:999px;font-size:14px}
-  footer{margin-top:56px;padding-top:24px;border-top:1px solid #27272a;color:#71717a;font-size:14px}
-  footer a{color:#38bdf8;text-decoration:none}
+  .tag{background:var(--paper);border:1px solid var(--line);color:#574f41;font-size:12px;
+    font-weight:600;padding:3px 10px;border-radius:999px;transition:transform .35s var(--spring)}
+  .tag:hover{transform:translateY(-2px)}
+  .links{display:flex;gap:16px;font-size:14px;font-weight:700;padding-top:4px;
+    border-top:1px dashed var(--line)}
+  .links a{color:var(--terra);text-decoration:none;display:inline-block;padding-top:10px;
+    transition:transform .35s var(--spring),color .25s}
+  .links a:hover{transform:translateX(3px);color:#9c3f13}
+  .links a:last-child{color:var(--muted)}
+  .links a:last-child:hover{color:var(--ink)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:9px}
+  .skills span{background:var(--card);border:1px solid var(--line);padding:9px 17px;border-radius:999px;
+    font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(29,26,21,.05);
+    transition:transform .4s var(--spring),background .3s,color .3s,border-color .3s;cursor:default}
+  .skills span:hover{transform:translateY(-3px) rotate(-1deg);background:var(--ink);
+    color:#f7efdd;border-color:var(--ink)}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer a{color:var(--terra);font-weight:650;text-decoration:none}
+  footer a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <span class="badge">WEB DEVELOPER</span>
-    <h1>Hi, I'm <span>Siddhesh</span>.<br>I build web apps that ship.</h1>
-    <p class="sub">I design and build fast, mobile-first websites and tools — from e-commerce stores to AI-powered creator products. Every project below is live; click and try it.</p>
-    <div class="cta">
+    <span class="badge reveal">WEB DEVELOPER</span>
+    <h1 class="reveal">Hi, I'm <span class="name">Siddhesh</span>.<br>I build web apps that ship.</h1>
+    <p class="sub reveal">I design and build fast, mobile-first websites and tools — from e-commerce stores to AI-powered creator products. Every project below is live; click and try it.</p>
+    <div class="cta reveal">
       <a class="btn btn-primary" href="#projects">See my work</a>
       <a class="btn btn-ghost" href="https://github.com/Siddhesh3586" target="_blank" rel="noopener">GitHub profile</a>
     </div>
+    <div class="stats reveal" aria-label="Quick numbers">
+      <div class="stat"><b data-count="6">0</b><span>live projects</span></div>
+      <div class="stat"><b data-count="9">0</b><span>skills in the toolkit</span></div>
+      <div class="stat"><b><span data-count="100">0</span>%</b><span>mobile-first</span></div>
+    </div>
   </header>
 
-  <h2 id="projects">Live projects</h2>
+  <h2 id="projects" class="reveal">Live projects</h2>
+  <p class="section-note reveal">Real, deployed work — not mockups. Open any of them on your phone.</p>
   <div class="grid">
-    <div class="card">
-      <div class="icon">✂️</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">✂️</div>
       <h3>VIRALCUT AI</h3>
       <p>Mobile-first AI video clipping platform. Paste a long video link, pick clip count, duration, ratio and caption style, and get ranked clips with viral scores. Includes processing states, a clip editor, projects dashboard and a backend designed for a real clipping API.</p>
       <div class="tags"><span class="tag">Mobile-first UI</span><span class="tag">Node.js backend</span><span class="tag">AI API integration</span><span class="tag">Supabase schema</span></div>
@@ -59,8 +163,8 @@
         <a href="https://github.com/Siddhesh3586/viralcut-ai" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card">
-      <div class="icon">🎬</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">🎬</div>
       <h3>ClipForge</h3>
       <p>Full marketing website for a video clipping agency — services, portfolio, pricing plans, FAQ and a booking flow, built to turn creator traffic into enquiries.</p>
       <div class="tags"><span class="tag">Landing page</span><span class="tag">Pricing &amp; FAQ</span><span class="tag">Responsive design</span></div>
@@ -69,8 +173,8 @@
         <a href="https://github.com/Siddhesh3586/clipforge-clipping" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card">
-      <div class="icon">🛒</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">🛒</div>
       <h3>SidStore</h3>
       <p>Mobile-first e-commerce storefront with category browsing, deals, smooth scroll animations, bottom navigation and a demo admin panel for managing products.</p>
       <div class="tags"><span class="tag">E-commerce</span><span class="tag">Admin panel</span><span class="tag">Animations</span><span class="tag">localStorage</span></div>
@@ -79,8 +183,8 @@
         <a href="https://github.com/Siddhesh3586/sidstore-ecommerce" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card">
-      <div class="icon">💰</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">💰</div>
       <h3>Expense Tracker</h3>
       <p>Mobile-first money tracker: add expenses and income in rupees, see your balance and this month's spending, category breakdown bars, search and filters — with dark mode and data saved in your browser.</p>
       <div class="tags"><span class="tag">Finance tool</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
@@ -89,8 +193,8 @@
         <a href="https://github.com/Siddhesh3586/expense-tracker" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card">
-      <div class="icon">🔥</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">🔥</div>
       <h3>Habit Tracker</h3>
       <p>Mobile-first habit tracker with daily check-ins, streaks, weekly goals and a progress ring. Tap any of the last 7 days to fix a missed tick — dark mode included, data saved in your browser.</p>
       <div class="tags"><span class="tag">Streaks</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
@@ -99,8 +203,8 @@
         <a href="https://github.com/Siddhesh3586/habit-tracker" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card">
-      <div class="icon">❝</div>
+    <div class="card reveal">
+      <div class="icon" aria-hidden="true">❝</div>
       <h3>AI Prompt Library</h3>
       <p>Searchable library of 30 copy-ready AI prompts for coding, writing, marketing, study and more. Fill in the blanks, copy with one tap, star favourites and add your own — dark mode included, data saved in your browser.</p>
       <div class="tags"><span class="tag">AI prompts</span><span class="tag">Search &amp; filters</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
@@ -111,16 +215,85 @@
     </div>
   </div>
 
-  <h2>Skills</h2>
-  <div class="skills">
+  <h2 class="reveal">Skills</h2>
+  <p class="section-note reveal">The toolkit behind everything above.</p>
+  <div class="skills reveal">
     <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive / mobile-first design</span>
     <span>Git &amp; GitHub</span><span>GitHub Pages deployment</span><span>REST API integration</span>
     <span>Node.js</span><span>AI tools &amp; agents</span>
   </div>
 
-  <footer>
+  <footer class="reveal">
     Built by Siddhesh · <a href="https://github.com/Siddhesh3586" target="_blank" rel="noopener">github.com/Siddhesh3586</a>
   </footer>
 </div>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* staggered reveal on scroll */
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = Array.prototype.filter.call(
+          el.parentElement.children,
+          function(c){ return c.classList && c.classList.contains("reveal"); }
+        );
+        var idx = Math.max(0, siblings.indexOf(el));
+        el.style.transitionDelay = Math.min(idx, 6) * 90 + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* count-up stats */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduced) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { countUp(entry.target); cio.unobserve(entry.target); }
+      });
+    }, {threshold: 0.4});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(countUp);
+  }
+
+  /* scroll progress hairline (transform only) */
+  var bar = document.getElementById("progress");
+  var ticking = false;
+  function updateBar(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+  }, {passive: true});
+  updateBar();
+})();
+</script>
 </body>
 </html>
