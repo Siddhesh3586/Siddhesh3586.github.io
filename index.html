@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siddhesh — Web Developer</title>
-<meta name="description" content="Siddhesh builds fast, mobile-first web apps. Live projects: VIRALCUT AI, ClipForge, SidStore, Expense Tracker, Habit Tracker, AI Prompt Library, Recipe Finder, Movie Watchlist, Pomodoro Focus Timer, Resume Builder, Invoice Generator, Quiz App, Stock Watchlist, EMI Calculator.">
+<meta name="description" content="Siddhesh Mahadik builds premium, mobile-first websites and AI products. 39 live projects including NEXUS AI, FlatLink and VIRALCUT AI — click and try them.">
 <meta name="theme-color" content="#f4efe6">
 <meta property="og:title" content="Siddhesh — Web Developer">
 <meta property="og:description" content="Fast, mobile-first web apps that ship. Every project is live — click and try it.">
@@ -113,6 +113,23 @@
   .links a:last-child{color:var(--muted)}
   .links a:last-child:hover{color:var(--ink)}
 
+
+  .start-here{margin-top:34px;background:var(--ink);color:#f7efdd;border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+  .start-here h2{color:#f7efdd;margin:0 0 4px;font-size:24px}
+  .start-here h2::after{background:rgba(247,239,221,.25)}
+  .start-here p{color:#d8cdb8;font-size:15px;margin-bottom:14px}
+  .start-links{display:flex;flex-wrap:wrap;gap:10px}
+  .start-links a{color:#1d1a15;background:#f7efdd;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;transition:transform .4s var(--spring)}
+  .start-links a:hover{transform:translateY(-3px)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  .filter-btn{font:inherit;font-size:13px;font-weight:700;color:#574f41;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:transform .35s var(--spring),background .25s,color .25s}
+  .filter-btn:hover{transform:translateY(-2px)}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:#f7efdd;border-color:var(--ink)}
+  .filter-btn:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+  .showing{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:18px}
+  .cat{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);background:var(--terra-soft);border:1px solid #ecd9c6;padding:3px 9px;border-radius:999px}
+  .card[hidden]{display:none}
+
   .skills{display:flex;flex-wrap:wrap;gap:9px}
   .skills span{background:var(--card);border:1px solid var(--line);padding:9px 17px;border-radius:999px;
     font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(29,26,21,.05);
@@ -150,231 +167,43 @@
     </div>
   </header>
 
+  <section class="start-here reveal" aria-label="Start here">
+    <h2>👋 Start Here — Best Of</h2>
+    <p>New here? Try these three first.</p>
+    <div class="start-links">
+      <a href="https://siddhesh3586.github.io/nexus-ai/" target="_blank" rel="noopener">🤖 NEXUS AI →</a>
+      <a href="https://siddhesh3586.github.io/flatlink/" target="_blank" rel="noopener">🏠 FlatLink →</a>
+      <a href="https://siddhesh3586.github.io/solar-system-explorer/" target="_blank" rel="noopener">🪐 Antariksh →</a>
+    </div>
+  </section>
+
   <h2 id="projects" class="reveal">Live projects</h2>
-  <p class="section-note reveal">Real, deployed work — not mockups. Open any of them on your phone.</p>
-  <div class="grid">
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">✂️</div>
-      <h3>VIRALCUT AI</h3>
-      <p>Mobile-first AI video clipping platform. Paste a long video link, pick clip count, duration, ratio and caption style, and get ranked clips with viral scores. Includes processing states, a clip editor, projects dashboard and a backend designed for a real clipping API.</p>
-      <div class="tags"><span class="tag">Mobile-first UI</span><span class="tag">Node.js backend</span><span class="tag">AI API integration</span><span class="tag">Supabase schema</span></div>
+  <p class="section-note reveal">Real, deployed work — not mockups. Pick a category, or browse all 39.</p>
+  <div class="filters reveal" role="group" aria-label="Filter projects by category">
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (39)</button>
+    <button class="filter-btn" type="button" data-filter="ai-products" aria-pressed="false">🤖 AI Products (6)</button>
+    <button class="filter-btn" type="button" data-filter="business-saas" aria-pressed="false">💼 Business & SaaS (6)</button>
+    <button class="filter-btn" type="button" data-filter="money-finance" aria-pressed="false">💰 Money & Finance (5)</button>
+    <button class="filter-btn" type="button" data-filter="everyday-tools" aria-pressed="false">🧰 Everyday Tools (9)</button>
+    <button class="filter-btn" type="button" data-filter="learn-create" aria-pressed="false">📚 Learn & Create (7)</button>
+    <button class="filter-btn" type="button" data-filter="games-fun" aria-pressed="false">🎮 Games & Fun (6)</button>
+  </div>
+  <p class="showing" id="showing" aria-live="polite">Showing all 39 projects</p>
+  <div class="grid" id="projectGrid">
+    <div class="card reveal" data-category="ai-products">
+      <div class="icon" aria-hidden="true">🤖</div>
+      <span class="cat">🤖 AI Products</span>
+      <h3>NEXUS AI — Autonomous Backend Agent</h3>
+      <p>Command your website backend in plain English or Hinglish — NEXUS plans, checks permissions, executes, verifies and audit-logs every action across products, orders, payments, database, API health and security. Destructive actions wait in the Approval Center; Cloudflare Worker + Supabase backend code included for production.</p>
+      <div class="tags"><span class="tag">AI agent</span><span class="tag">Approval center</span><span class="tag">Audit logs</span><span class="tag">Cloudflare + Supabase</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/viralcut-ai/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/viralcut-ai" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/nexus-ai/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/nexus-ai" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎬</div>
-      <h3>ClipForge</h3>
-      <p>Full marketing website for a video clipping agency — services, portfolio, pricing plans, FAQ and a booking flow, built to turn creator traffic into enquiries.</p>
-      <div class="tags"><span class="tag">Landing page</span><span class="tag">Pricing &amp; FAQ</span><span class="tag">Responsive design</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/clipforge-clipping/" target="_blank" rel="noopener">Live site →</a>
-        <a href="https://github.com/Siddhesh3586/clipforge-clipping" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🛒</div>
-      <h3>SidStore</h3>
-      <p>Mobile-first e-commerce storefront with category browsing, deals, smooth scroll animations, bottom navigation and a demo admin panel for managing products.</p>
-      <div class="tags"><span class="tag">E-commerce</span><span class="tag">Admin panel</span><span class="tag">Animations</span><span class="tag">localStorage</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/sidstore-ecommerce/" target="_blank" rel="noopener">Live store →</a>
-        <a href="https://github.com/Siddhesh3586/sidstore-ecommerce" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">💰</div>
-      <h3>Expense Tracker</h3>
-      <p>Mobile-first money tracker: add expenses and income in rupees, see your balance and this month's spending, category breakdown bars, search and filters — with dark mode and data saved in your browser.</p>
-      <div class="tags"><span class="tag">Finance tool</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/expense-tracker/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/expense-tracker" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🔥</div>
-      <h3>Habit Tracker</h3>
-      <p>Mobile-first habit tracker with daily check-ins, streaks, weekly goals and a progress ring. Tap any of the last 7 days to fix a missed tick — dark mode included, data saved in your browser.</p>
-      <div class="tags"><span class="tag">Streaks</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/habit-tracker/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/habit-tracker" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">❝</div>
-      <h3>AI Prompt Library</h3>
-      <p>Searchable library of 30 copy-ready AI prompts for coding, writing, marketing, study and more. Fill in the blanks, copy with one tap, star favourites and add your own — dark mode included, data saved in your browser.</p>
-      <div class="tags"><span class="tag">AI prompts</span><span class="tag">Search &amp; filters</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/ai-prompt-library/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/ai-prompt-library" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🍳</div>
-      <h3>Recipe Finder</h3>
-      <p>“What should we cook today?” — 24 hand-picked recipes ranked by what is already in your fridge, with step-by-step cooking mode, a serving scaler, kitchen timer, shopping list and your own saved recipes.</p>
-      <div class="tags"><span class="tag">Fridge matching</span><span class="tag">Cooking mode</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/recipe-finder/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/recipe-finder" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎬</div>
-      <h3>Movie Watchlist</h3>
-      <p>“What are we watching tonight?” — 24 hand-picked films with original poster art, a watchlist with star ratings and notes, mood filters, a taste profile, and a tonight-picker that decides for the group chat.</p>
-      <div class="tags"><span class="tag">Tonight-picker</span><span class="tag">Ratings &amp; notes</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/movie-watchlist/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/movie-watchlist" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🍅</div>
-      <h3>Pomodoro Focus Timer</h3>
-      <p>“One tomato at a time” — focus sessions tied to your tasks with tomato estimates, a daily goal, weekly focus chart, distraction parking lot, rhythm presets and gentle chimes.</p>
-      <div class="tags"><span class="tag">Focus timer</span><span class="tag">Tasks &amp; goals</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/pomodoro-timer/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/pomodoro-timer" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">✎</div>
-      <h3>Resume Builder</h3>
-      <p>“The blank page, handled” — type on one side, watch a clean A4 resume appear on the other. Four templates, a completeness checklist, ATS text copy and one-tap PDF, with no account and no watermark.</p>
-      <div class="tags"><span class="tag">Live preview</span><span class="tag">Print to PDF</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/resume-builder/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/resume-builder" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🧾</div>
-      <h3>Invoice Generator</h3>
-      <p>“Bill bhi, style bhi” — freelancer invoicing with a live A4 preview, GST CGST/SGST split, amount in words, overdue stamps, a saved-invoices library and one-tap PDF, with no account and no watermark.</p>
-      <div class="tags"><span class="tag">GST invoicing</span><span class="tag">Print to PDF</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/invoice-generator/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/invoice-generator" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🧠</div>
-      <h3>Quiz App</h3>
-      <p>“Dimaag ki kasrat, roz thodi si” — 72 hand-written questions across GK, tech, Bollywood, sports, science and India, with a daily challenge, 15-second timer, streaks, lifelines and a full answer review.</p>
-      <div class="tags"><span class="tag">Daily challenge</span><span class="tag">Lifelines &amp; streaks</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/quiz-app/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/quiz-app" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">📈</div>
-      <h3>Stock Watchlist</h3>
-      <p>“Nazar rakho, bina shor ke” — a calm watchlist for Indian investors with holdings and P/L from your own entered prices, price alerts, sector allocation, and SIP, position-size and goal calculators. No fake live prices, no account.</p>
-      <div class="tags"><span class="tag">Holdings &amp; P/L</span><span class="tag">Price alerts</span><span class="tag">Calculators</span><span class="tag">localStorage</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/stock-watchlist/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/stock-watchlist" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🏦</div>
-      <h3>EMI Calculator</h3>
-      <p>“Loan ka hisaab, bina headache” — EMI Dost for home, car, personal and education loans, with a principal-vs-interest donut, prepayment savings simulator, affordability check, offer comparison and a full amortization schedule with CSV download.</p>
-      <div class="tags"><span class="tag">Prepayment simulator</span><span class="tag">Amortization + CSV</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/emi-calculator/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/emi-calculator" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎥</div>
-      <h3>RakshaCam — Smart CCTV</h3>
-      <p>“Koi ghusa, clip auto-save” — turns any phone or laptop camera into a smart CCTV with on-device motion detection, automatic timestamped event clips, alarm, snapshots and an evidence library. Nothing leaves the device.</p>
-      <div class="tags"><span class="tag">Motion detection</span><span class="tag">Auto clips</span><span class="tag">getUserMedia</span><span class="tag">MediaRecorder</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/rakshacam-cctv/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/rakshacam-cctv" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎙</div>
-      <h3>Speedu Voice — Voice Assistant</h3>
-      <p>“Bol bhai, kaam ho gaya” — a Hindi/English voice assistant with a glowing orb: opens websites, searches Google/YouTube, saves notes, sets reminders, does math and speaks back.</p>
-      <div class="tags"><span class="tag">Speech recognition</span><span class="tag">Text-to-speech</span><span class="tag">Hindi + English</span><span class="tag">Web Speech API</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/speedu-voice/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/speedu-voice" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">⌨️</div>
-      <h3>TypeDost — Typing Speed Test</h3>
-      <p>“Ungliyaan tez, galtiyaan kam” — 15/30/60-second typing rounds in Easy, Hard, Code and Quotes modes, with live WPM and accuracy, a visual keyboard that shows your next key, personal bests and a last-10-rounds chart.</p>
-      <div class="tags"><span class="tag">Live WPM</span><span class="tag">Visual keyboard</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/typing-speed-test/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/typing-speed-test" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎨</div>
-      <h3>RangDost — Color Palette Generator</h3>
-      <p>“Rang chuno, design banao” — spacebar se fresh 5-rang palettes, 8 harmony modes, lock-and-regenerate, tap-to-copy HEX with Hindi colour names, contrast checker, and CSS/Tailwind/JSON export with PNG download.</p>
-      <div class="tags"><span class="tag">Harmony modes</span><span class="tag">CSS export</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/color-palette-generator/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/color-palette-generator" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🗂️</div>
-      <h3>KaamBoard — Kanban To-Do Board</h3>
-      <p>“Kaam dikhe, kaam bane” — To Do → Doing → Done drag-drop board with priority, tags, due-date badges (Aaj/Kal/Overdue), search + filters, live progress stats and confetti when the whole board is done.</p>
-      <div class="tags"><span class="tag">Drag &amp; drop</span><span class="tag">Due dates</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/kaamboard/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/kaamboard" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🔎</div>
-      <h3>AskMyDoc — In-Browser RAG</h3>
-      <p>“Document do, sawaal poochho” — paste any document and ask questions; it chunks the text, builds a TF-IDF index, retrieves the most relevant parts and answers with source citations and match scores. Real RAG concepts, running live in the browser.</p>
-      <div class="tags"><span class="tag">RAG</span><span class="tag">Chunking</span><span class="tag">TF-IDF retrieval</span><span class="tag">Citations</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/askmydoc/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/askmydoc" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🔐</div>
-      <h3>TaalaDost — Password Generator</h3>
-      <p>“Mazboot taala, ek click” — strong passwords and passphrases generated with secure browser randomness, entropy + strength meter, confusing-character filter, 5 options at once and masked local history. Nothing leaves your device.</p>
-      <div class="tags"><span class="tag">crypto.getRandomValues</span><span class="tag">Passphrases</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/password-generator/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/password-generator" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">✎</div>
-      <h3>Likho — Markdown Editor</h3>
-      <p>“Likho idhar, dikhe udhar” — live Markdown preview with a safe hand-written parser, formatting toolbar, templates (blog/README/meeting/study), multiple autosaved documents, heading outline, word stats and .md/.html export. Nothing leaves your browser.</p>
-      <div class="tags"><span class="tag">Live preview</span><span class="tag">Templates</span><span class="tag">localStorage</span><span class="tag">Export .md/.html</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/markdown-editor/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/markdown-editor" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
+    <div class="card reveal" data-category="ai-products">
       <div class="icon" aria-hidden="true">🏠</div>
+      <span class="cat">🤖 AI Products</span>
       <h3>FlatLink — WhatsApp Real Estate SaaS</h3>
       <p>“Your Property. Your Website. Instantly.” — agents send property photos + details on WhatsApp, AI extraction builds a professional property page with a shareable link. Live generator, dashboard, leads, pricing, plus Cloudflare Worker webhook backend and Supabase schema with RLS.</p>
       <div class="tags"><span class="tag">WhatsApp automation</span><span class="tag">AI extraction</span><span class="tag">SaaS dashboard</span><span class="tag">Supabase + Workers</span></div>
@@ -383,88 +212,152 @@
         <a href="https://github.com/Siddhesh3586/flatlink" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">💪</div>
-      <h3>FitDost — BMI &amp; Fitness Planner</h3>
-      <p>“Sehat ka hisaab, simple” — animated BMI gauge with healthy-weight range, daily calories (Mifflin–St Jeor), protein/carbs/fats, water and step targets, goal-based 7-day workout plan you can tick off, and a weight log with trend chart. All data stays in your browser.</p>
-      <div class="tags"><span class="tag">BMI gauge</span><span class="tag">Calorie &amp; macro calc</span><span class="tag">Workout plan</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="ai-products">
+      <div class="icon" aria-hidden="true">✂️</div>
+      <span class="cat">🤖 AI Products</span>
+      <h3>VIRALCUT AI</h3>
+      <p>Mobile-first AI video clipping platform. Paste a long video link, pick clip count, duration, ratio and caption style, and get ranked clips with viral scores. Includes processing states, a clip editor, projects dashboard and a backend designed for a real clipping API.</p>
+      <div class="tags"><span class="tag">Mobile-first UI</span><span class="tag">Node.js backend</span><span class="tag">AI API integration</span><span class="tag">Supabase schema</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/bmi-fitness-planner/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/bmi-fitness-planner" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/viralcut-ai/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/viralcut-ai" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🎨</div>
-      <h3>ChitraDost — Drawing Canvas</h3>
-      <p>“Khali page, tumhari marzi” — in-browser drawing studio with pen, marker, shapes and a flood-fill bucket, 18 colours + custom picker, 5 papers, colouring templates (mandala, ghar, phool, rocket), undo/redo, autosave, a saved gallery and PNG download. Nothing leaves your device.</p>
-      <div class="tags"><span class="tag">Canvas 2D</span><span class="tag">Flood fill</span><span class="tag">Templates</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="ai-products">
+      <div class="icon" aria-hidden="true">🔎</div>
+      <span class="cat">🤖 AI Products</span>
+      <h3>AskMyDoc — In-Browser RAG</h3>
+      <p>“Document do, sawaal poochho” — paste any document and ask questions; it chunks the text, builds a TF-IDF index, retrieves the most relevant parts and answers with source citations and match scores. Real RAG concepts, running live in the browser.</p>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">Chunking</span><span class="tag">TF-IDF retrieval</span><span class="tag">Citations</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/drawing-canvas/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/drawing-canvas" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/askmydoc/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/askmydoc" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🧩</div>
-      <h3>JodDost — 2048 Puzzle</h3>
-      <p>“Do ek jaise, ek bada” — the classic 2048 sliding-tile puzzle with buttery slide-and-merge animation, swipe + keyboard + D-pad controls, 30-step undo, a goal ladder to 2048, three themes (Chai/Mint/Raat), optional sound, and best score + game autosaved in your browser.</p>
-      <div class="tags"><span class="tag">Game logic</span><span class="tag">Swipe + keys</span><span class="tag">Undo</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="ai-products">
+      <div class="icon" aria-hidden="true">🎙</div>
+      <span class="cat">🤖 AI Products</span>
+      <h3>Speedu Voice — Voice Assistant</h3>
+      <p>“Bol bhai, kaam ho gaya” — a Hindi/English voice assistant with a glowing orb: opens websites, searches Google/YouTube, saves notes, sets reminders, does math and speaks back.</p>
+      <div class="tags"><span class="tag">Speech recognition</span><span class="tag">Text-to-speech</span><span class="tag">Hindi + English</span><span class="tag">Web Speech API</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/2048-game/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/2048-game" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/speedu-voice/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/speedu-voice" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🪐</div>
-      <h3>Antariksh — Solar System Explorer</h3>
-      <p>“Kisi bhi planet pe tap karo” — a living animated solar system on canvas: 8 planets orbiting a glowing sun, tap any planet for its Hindi/English story, real distance/year/day/moons data and wow facts, with time-speed control, pause, labels and orbit toggles.</p>
-      <div class="tags"><span class="tag">Canvas animation</span><span class="tag">Interactive</span><span class="tag">Real space data</span><span class="tag">Mobile-first</span></div>
+    <div class="card reveal" data-category="ai-products">
+      <div class="icon" aria-hidden="true">❝</div>
+      <span class="cat">🤖 AI Products</span>
+      <h3>AI Prompt Library</h3>
+      <p>Searchable library of 30 copy-ready AI prompts for coding, writing, marketing, study and more. Fill in the blanks, copy with one tap, star favourites and add your own — dark mode included, data saved in your browser.</p>
+      <div class="tags"><span class="tag">AI prompts</span><span class="tag">Search &amp; filters</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/solar-system-explorer/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/solar-system-explorer" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/ai-prompt-library/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/ai-prompt-library" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🃏</div>
-      <h3>YaadDost — Study Flashcards</h3>
-      <p>“Palto, yaad karo, pakka karo” — 3D flip flashcards with JavaScript, English Words and India GK starter decks, pakka/kachcha marking with streaks and a mastered-% progress bar, an 8-question quiz mode with saved best score, and your own custom deck — everything saved in your browser.</p>
-      <div class="tags"><span class="tag">3D flip cards</span><span class="tag">Quiz mode</span><span class="tag">Custom decks</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">🎬</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>ClipForge</h3>
+      <p>Full marketing website for a video clipping agency — services, portfolio, pricing plans, FAQ and a booking flow, built to turn creator traffic into enquiries.</p>
+      <div class="tags"><span class="tag">Landing page</span><span class="tag">Pricing &amp; FAQ</span><span class="tag">Responsive design</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/study-flashcards/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/study-flashcards" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/clipforge-clipping/" target="_blank" rel="noopener">Live site →</a>
+        <a href="https://github.com/Siddhesh3586/clipforge-clipping" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🧳</div>
-      <h3>SafarDost — Trip Budget &amp; Itinerary Planner</h3>
-      <p>“Safar ka plan, jeb ke hisaab se” — pick Goa, Manali, Jaipur, Kerala, Rishikesh or Udaipur, set din, log aur Budget/Comfort/Premium style, and get an animated total with a 5-part kharcha breakdown, budget meter, bachat (savings) plan, din-wise itinerary with your own added plans, and a packing checklist that adapts to beach/hill/city trips.</p>
-      <div class="tags"><span class="tag">Budget planner</span><span class="tag">Itinerary builder</span><span class="tag">Savings plan</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">🛒</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>SidStore</h3>
+      <p>Mobile-first e-commerce storefront with category browsing, deals, smooth scroll animations, bottom navigation and a demo admin panel for managing products.</p>
+      <div class="tags"><span class="tag">E-commerce</span><span class="tag">Admin panel</span><span class="tag">Animations</span><span class="tag">localStorage</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/trip-planner/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/trip-planner" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/sidstore-ecommerce/" target="_blank" rel="noopener">Live store →</a>
+        <a href="https://github.com/Siddhesh3586/sidstore-ecommerce" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🌍</div>
-      <h3>SamayDost — World Clock &amp; Meeting Planner</h3>
-      <p>“Duniya ka time, ek nazar mein” — live analog + digital clocks for 25 cities with day/night themes, a 24-hour time scrubber, pin/remove/sort with your list saved in the browser, a meeting planner that shows any time in every city with kaam-ka-time badges, and a best-slot finder that scans the next 24 hours. Real IANA timezone data, daylight saving included.</p>
-      <div class="tags"><span class="tag">World clock</span><span class="tag">Meeting planner</span><span class="tag">Time scrubber</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">🎥</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>RakshaCam — Smart CCTV</h3>
+      <p>“Koi ghusa, clip auto-save” — turns any phone or laptop camera into a smart CCTV with on-device motion detection, automatic timestamped event clips, alarm, snapshots and an evidence library. Nothing leaves the device.</p>
+      <div class="tags"><span class="tag">Motion detection</span><span class="tag">Auto clips</span><span class="tag">getUserMedia</span><span class="tag">MediaRecorder</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/world-clock/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/world-clock" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/rakshacam-cctv/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/rakshacam-cctv" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🖼️</div>
-      <h3>TasveerDost — Image Compressor</h3>
-      <p>“Photo halki, quality pakki” — compress, resize and convert photos (JPG/PNG/WebP) entirely in your browser, nothing uploaded. WhatsApp, Instagram, Email, Form/Sarkari and Website presets, quality + width sliders, a before/after compare slider with live savings %, paste-to-compress, and a built-in sample photo to try instantly.</p>
-      <div class="tags"><span class="tag">Canvas API</span><span class="tag">No upload · private</span><span class="tag">Before/after</span><span class="tag">localStorage</span></div>
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">🧾</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>Invoice Generator</h3>
+      <p>“Bill bhi, style bhi” — freelancer invoicing with a live A4 preview, GST CGST/SGST split, amount in words, overdue stamps, a saved-invoices library and one-tap PDF, with no account and no watermark.</p>
+      <div class="tags"><span class="tag">GST invoicing</span><span class="tag">Print to PDF</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/image-compressor/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/image-compressor" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/invoice-generator/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/invoice-generator" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">✎</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>Resume Builder</h3>
+      <p>“The blank page, handled” — type on one side, watch a clean A4 resume appear on the other. Four templates, a completeness checklist, ATS text copy and one-tap PDF, with no account and no watermark.</p>
+      <div class="tags"><span class="tag">Live preview</span><span class="tag">Print to PDF</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/resume-builder/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/resume-builder" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="business-saas">
+      <div class="icon" aria-hidden="true">🗂️</div>
+      <span class="cat">💼 Business & SaaS</span>
+      <h3>KaamBoard — Kanban To-Do Board</h3>
+      <p>“Kaam dikhe, kaam bane” — To Do → Doing → Done drag-drop board with priority, tags, due-date badges (Aaj/Kal/Overdue), search + filters, live progress stats and confetti when the whole board is done.</p>
+      <div class="tags"><span class="tag">Drag &amp; drop</span><span class="tag">Due dates</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/kaamboard/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/kaamboard" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="money-finance">
+      <div class="icon" aria-hidden="true">💰</div>
+      <span class="cat">💰 Money & Finance</span>
+      <h3>Expense Tracker</h3>
+      <p>Mobile-first money tracker: add expenses and income in rupees, see your balance and this month's spending, category breakdown bars, search and filters — with dark mode and data saved in your browser.</p>
+      <div class="tags"><span class="tag">Finance tool</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/expense-tracker/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/expense-tracker" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="money-finance">
+      <div class="icon" aria-hidden="true">🏦</div>
+      <span class="cat">💰 Money & Finance</span>
+      <h3>EMI Calculator</h3>
+      <p>“Loan ka hisaab, bina headache” — EMI Dost for home, car, personal and education loans, with a principal-vs-interest donut, prepayment savings simulator, affordability check, offer comparison and a full amortization schedule with CSV download.</p>
+      <div class="tags"><span class="tag">Prepayment simulator</span><span class="tag">Amortization + CSV</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/emi-calculator/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/emi-calculator" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="money-finance">
+      <div class="icon" aria-hidden="true">📈</div>
+      <span class="cat">💰 Money & Finance</span>
+      <h3>Stock Watchlist</h3>
+      <p>“Nazar rakho, bina shor ke” — a calm watchlist for Indian investors with holdings and P/L from your own entered prices, price alerts, sector allocation, and SIP, position-size and goal calculators. No fake live prices, no account.</p>
+      <div class="tags"><span class="tag">Holdings &amp; P/L</span><span class="tag">Price alerts</span><span class="tag">Calculators</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/stock-watchlist/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/stock-watchlist" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="money-finance">
       <div class="icon" aria-hidden="true">💱</div>
+      <span class="cat">💰 Money & Finance</span>
       <h3>BadliDost — Currency Converter</h3>
       <p>“Dollar ho ya Dirham, hisaab pakka” — convert between 18 currencies with an animated result in Indian number format, a bank/agent fee slider that shows the net amount in hand, “apna rate” entry per pair, quick amounts and popular pairs, a rate table, an all-currencies grid, and saved conversions. Sample rates, clearly labelled and editable.</p>
       <div class="tags"><span class="tag">18 currencies</span><span class="tag">Fee calculator</span><span class="tag">Apna rate</span><span class="tag">localStorage</span></div>
@@ -473,38 +366,9 @@
         <a href="https://github.com/Siddhesh3586/currency-converter" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🧘</div>
-      <h3>SaansDost — Meditation &amp; Breathing</h3>
-      <p>“Saans lo, mann shaant” — a breathing orb that grows and shrinks with your breath, with Box, 4–7–8, Coherent and fully custom patterns, quick presets for morning, sleep, work breaks and anxiety, a 1–15 minute session timer with soft WebAudio bells, and streaks with a weekly chart saved in your browser.</p>
-      <div class="tags"><span class="tag">Breathing orb</span><span class="tag">6 patterns</span><span class="tag">WebAudio bells</span><span class="tag">localStorage</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/meditation-app/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/meditation-app" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">📏</div>
-      <h3>NaapDost — Unit Converter</h3>
-      <p>“Inch ho ya kilo, naap pakka” — instant conversion across 8 categories and 63 units (length, weight, temperature, area, volume, speed, data, time), including quintal, tola, guntha and gaj, with quick values, common-conversion presets, a ready-reckoner table, saved pairs and recent history in localStorage.</p>
-      <div class="tags"><span class="tag">63 units</span><span class="tag">8 categories</span><span class="tag">Saved pairs</span><span class="tag">localStorage</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/unit-converter/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/unit-converter" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🏏</div>
-      <h3>ScoreDost — Cricket Scoreboard</h3>
-      <p>“Har ball, hisaab pakka” — a ball-by-ball cricket scoreboard for gully to T20 matches: tap 0–6, wicket, wide or no-ball and the live score, run rate, required rate, projected total and over-by-over chart update instantly, with a two-innings chase calculator, undo, keyboard scoring and saved-match history in localStorage.</p>
-      <div class="tags"><span class="tag">Ball-by-ball</span><span class="tag">Chase calculator</span><span class="tag">Over chart</span><span class="tag">localStorage</span></div>
-      <div class="links">
-        <a href="https://siddhesh3586.github.io/cricket-scoreboard/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/cricket-scoreboard" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-    <div class="card reveal">
+    <div class="card reveal" data-category="money-finance">
       <div class="icon" aria-hidden="true">🧾</div>
+      <span class="cat">💰 Money & Finance</span>
       <h3>BaantDost — Bill Splitter</h3>
       <p>“Kharcha baanto, dosti pakki” — a group bill splitter for dinner, trips and flat-mates: add dost and kharcha (split among everyone or only some), and it instantly shows kaun kisko kitna dega with the fewest possible payments, balance bars, a quick tip-split calculator, and one-tap hisaab copy for WhatsApp.</p>
       <div class="tags"><span class="tag">Smart settlement</span><span class="tag">Custom splits</span><span class="tag">Copy hisaab</span><span class="tag">localStorage</span></div>
@@ -513,8 +377,174 @@
         <a href="https://github.com/Siddhesh3586/bill-splitter" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🔥</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>Habit Tracker</h3>
+      <p>Mobile-first habit tracker with daily check-ins, streaks, weekly goals and a progress ring. Tap any of the last 7 days to fix a missed tick — dark mode included, data saved in your browser.</p>
+      <div class="tags"><span class="tag">Streaks</span><span class="tag">localStorage</span><span class="tag">Dark mode</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/habit-tracker/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/habit-tracker" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🍅</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>Pomodoro Focus Timer</h3>
+      <p>“One tomato at a time” — focus sessions tied to your tasks with tomato estimates, a daily goal, weekly focus chart, distraction parking lot, rhythm presets and gentle chimes.</p>
+      <div class="tags"><span class="tag">Focus timer</span><span class="tag">Tasks &amp; goals</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/pomodoro-timer/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/pomodoro-timer" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🔐</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>TaalaDost — Password Generator</h3>
+      <p>“Mazboot taala, ek click” — strong passwords and passphrases generated with secure browser randomness, entropy + strength meter, confusing-character filter, 5 options at once and masked local history. Nothing leaves your device.</p>
+      <div class="tags"><span class="tag">crypto.getRandomValues</span><span class="tag">Passphrases</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/password-generator/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/password-generator" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">💪</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>FitDost — BMI &amp; Fitness Planner</h3>
+      <p>“Sehat ka hisaab, simple” — animated BMI gauge with healthy-weight range, daily calories (Mifflin–St Jeor), protein/carbs/fats, water and step targets, goal-based 7-day workout plan you can tick off, and a weight log with trend chart. All data stays in your browser.</p>
+      <div class="tags"><span class="tag">BMI gauge</span><span class="tag">Calorie &amp; macro calc</span><span class="tag">Workout plan</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/bmi-fitness-planner/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/bmi-fitness-planner" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🧳</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>SafarDost — Trip Budget &amp; Itinerary Planner</h3>
+      <p>“Safar ka plan, jeb ke hisaab se” — pick Goa, Manali, Jaipur, Kerala, Rishikesh or Udaipur, set din, log aur Budget/Comfort/Premium style, and get an animated total with a 5-part kharcha breakdown, budget meter, bachat (savings) plan, din-wise itinerary with your own added plans, and a packing checklist that adapts to beach/hill/city trips.</p>
+      <div class="tags"><span class="tag">Budget planner</span><span class="tag">Itinerary builder</span><span class="tag">Savings plan</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/trip-planner/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/trip-planner" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🌍</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>SamayDost — World Clock &amp; Meeting Planner</h3>
+      <p>“Duniya ka time, ek nazar mein” — live analog + digital clocks for 25 cities with day/night themes, a 24-hour time scrubber, pin/remove/sort with your list saved in the browser, a meeting planner that shows any time in every city with kaam-ka-time badges, and a best-slot finder that scans the next 24 hours. Real IANA timezone data, daylight saving included.</p>
+      <div class="tags"><span class="tag">World clock</span><span class="tag">Meeting planner</span><span class="tag">Time scrubber</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/world-clock/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/world-clock" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🖼️</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>TasveerDost — Image Compressor</h3>
+      <p>“Photo halki, quality pakki” — compress, resize and convert photos (JPG/PNG/WebP) entirely in your browser, nothing uploaded. WhatsApp, Instagram, Email, Form/Sarkari and Website presets, quality + width sliders, a before/after compare slider with live savings %, paste-to-compress, and a built-in sample photo to try instantly.</p>
+      <div class="tags"><span class="tag">Canvas API</span><span class="tag">No upload · private</span><span class="tag">Before/after</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/image-compressor/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/image-compressor" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">🧘</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>SaansDost — Meditation &amp; Breathing</h3>
+      <p>“Saans lo, mann shaant” — a breathing orb that grows and shrinks with your breath, with Box, 4–7–8, Coherent and fully custom patterns, quick presets for morning, sleep, work breaks and anxiety, a 1–15 minute session timer with soft WebAudio bells, and streaks with a weekly chart saved in your browser.</p>
+      <div class="tags"><span class="tag">Breathing orb</span><span class="tag">6 patterns</span><span class="tag">WebAudio bells</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/meditation-app/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/meditation-app" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="everyday-tools">
+      <div class="icon" aria-hidden="true">📏</div>
+      <span class="cat">🧰 Everyday Tools</span>
+      <h3>NaapDost — Unit Converter</h3>
+      <p>“Inch ho ya kilo, naap pakka” — instant conversion across 8 categories and 63 units (length, weight, temperature, area, volume, speed, data, time), including quintal, tola, guntha and gaj, with quick values, common-conversion presets, a ready-reckoner table, saved pairs and recent history in localStorage.</p>
+      <div class="tags"><span class="tag">63 units</span><span class="tag">8 categories</span><span class="tag">Saved pairs</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/unit-converter/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/unit-converter" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">⌨️</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>TypeDost — Typing Speed Test</h3>
+      <p>“Ungliyaan tez, galtiyaan kam” — 15/30/60-second typing rounds in Easy, Hard, Code and Quotes modes, with live WPM and accuracy, a visual keyboard that shows your next key, personal bests and a last-10-rounds chart.</p>
+      <div class="tags"><span class="tag">Live WPM</span><span class="tag">Visual keyboard</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/typing-speed-test/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/typing-speed-test" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">🃏</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>YaadDost — Study Flashcards</h3>
+      <p>“Palto, yaad karo, pakka karo” — 3D flip flashcards with JavaScript, English Words and India GK starter decks, pakka/kachcha marking with streaks and a mastered-% progress bar, an 8-question quiz mode with saved best score, and your own custom deck — everything saved in your browser.</p>
+      <div class="tags"><span class="tag">3D flip cards</span><span class="tag">Quiz mode</span><span class="tag">Custom decks</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/study-flashcards/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/study-flashcards" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">🎨</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>ChitraDost — Drawing Canvas</h3>
+      <p>“Khali page, tumhari marzi” — in-browser drawing studio with pen, marker, shapes and a flood-fill bucket, 18 colours + custom picker, 5 papers, colouring templates (mandala, ghar, phool, rocket), undo/redo, autosave, a saved gallery and PNG download. Nothing leaves your device.</p>
+      <div class="tags"><span class="tag">Canvas 2D</span><span class="tag">Flood fill</span><span class="tag">Templates</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/drawing-canvas/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/drawing-canvas" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">✎</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>Likho — Markdown Editor</h3>
+      <p>“Likho idhar, dikhe udhar” — live Markdown preview with a safe hand-written parser, formatting toolbar, templates (blog/README/meeting/study), multiple autosaved documents, heading outline, word stats and .md/.html export. Nothing leaves your browser.</p>
+      <div class="tags"><span class="tag">Live preview</span><span class="tag">Templates</span><span class="tag">localStorage</span><span class="tag">Export .md/.html</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/markdown-editor/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/markdown-editor" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">🎨</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>RangDost — Color Palette Generator</h3>
+      <p>“Rang chuno, design banao” — spacebar se fresh 5-rang palettes, 8 harmony modes, lock-and-regenerate, tap-to-copy HEX with Hindi colour names, contrast checker, and CSS/Tailwind/JSON export with PNG download.</p>
+      <div class="tags"><span class="tag">Harmony modes</span><span class="tag">CSS export</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/color-palette-generator/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/color-palette-generator" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
+      <div class="icon" aria-hidden="true">🍳</div>
+      <span class="cat">📚 Learn & Create</span>
+      <h3>Recipe Finder</h3>
+      <p>“What should we cook today?” — 24 hand-picked recipes ranked by what is already in your fridge, with step-by-step cooking mode, a serving scaler, kitchen timer, shopping list and your own saved recipes.</p>
+      <div class="tags"><span class="tag">Fridge matching</span><span class="tag">Cooking mode</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/recipe-finder/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/recipe-finder" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="learn-create">
       <div class="icon" aria-hidden="true">Aa</div>
+      <span class="cat">📚 Learn & Create</span>
       <h3>ShabdDost — Text Tools Studio</h3>
       <p>“Shabd ginno, style badlo” — a 100% in-browser text toolkit: live word/character/sentence counts, reading &amp; speaking time, a word-goal progress bar, 18 one-tap transforms (case, camelCase, snake_case, URL slug, line sort, extract emails/links/numbers), find &amp; replace with match count, Flesch readability score and keyword-density bars. Nothing you type leaves your browser.</p>
       <div class="tags"><span class="tag">Word counter</span><span class="tag">18 transforms</span><span class="tag">Readability</span><span class="tag">localStorage</span></div>
@@ -523,8 +553,20 @@
         <a href="https://github.com/Siddhesh3586/text-tools" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
+    <div class="card reveal" data-category="games-fun">
+      <div class="icon" aria-hidden="true">🧩</div>
+      <span class="cat">🎮 Games & Fun</span>
+      <h3>JodDost — 2048 Puzzle</h3>
+      <p>“Do ek jaise, ek bada” — the classic 2048 sliding-tile puzzle with buttery slide-and-merge animation, swipe + keyboard + D-pad controls, 30-step undo, a goal ladder to 2048, three themes (Chai/Mint/Raat), optional sound, and best score + game autosaved in your browser.</p>
+      <div class="tags"><span class="tag">Game logic</span><span class="tag">Swipe + keys</span><span class="tag">Undo</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/2048-game/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/2048-game" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="games-fun">
       <div class="icon" aria-hidden="true">🐍</div>
+      <span class="cat">🎮 Games & Fun</span>
       <h3>SaanpDost — Snake Game</h3>
       <p>“Seb khao, lamba bano” — the classic snake game in a premium arcade avatar: three modes (Classic, Deewar-paar wrap-around, Maze), a golden bonus apple worth +50 that only stays 6 seconds, level-ups that raise the speed, four skins, smooth canvas motion with eyes that follow your direction, top scores in localStorage, and keyboard, swipe and D-pad controls.</p>
       <div class="tags"><span class="tag">3 modes</span><span class="tag">Golden bonus</span><span class="tag">Canvas game</span><span class="tag">localStorage</span></div>
@@ -533,14 +575,48 @@
         <a href="https://github.com/Siddhesh3586/snake-game" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
-    <div class="card reveal">
-      <div class="icon" aria-hidden="true">🤖</div>
-      <h3>NEXUS AI — Autonomous Backend Agent</h3>
-      <p>Command your website backend in plain English or Hinglish — NEXUS plans, checks permissions, executes, verifies and audit-logs every action across products, orders, payments, database, API health and security. Destructive actions wait in the Approval Center; Cloudflare Worker + Supabase backend code included for production.</p>
-      <div class="tags"><span class="tag">AI agent</span><span class="tag">Approval center</span><span class="tag">Audit logs</span><span class="tag">Cloudflare + Supabase</span></div>
+    <div class="card reveal" data-category="games-fun">
+      <div class="icon" aria-hidden="true">🧠</div>
+      <span class="cat">🎮 Games & Fun</span>
+      <h3>Quiz App</h3>
+      <p>“Dimaag ki kasrat, roz thodi si” — 72 hand-written questions across GK, tech, Bollywood, sports, science and India, with a daily challenge, 15-second timer, streaks, lifelines and a full answer review.</p>
+      <div class="tags"><span class="tag">Daily challenge</span><span class="tag">Lifelines &amp; streaks</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
       <div class="links">
-        <a href="https://siddhesh3586.github.io/nexus-ai/" target="_blank" rel="noopener">Live app →</a>
-        <a href="https://github.com/Siddhesh3586/nexus-ai" target="_blank" rel="noopener">Code</a>
+        <a href="https://siddhesh3586.github.io/quiz-app/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/quiz-app" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="games-fun">
+      <div class="icon" aria-hidden="true">🏏</div>
+      <span class="cat">🎮 Games & Fun</span>
+      <h3>ScoreDost — Cricket Scoreboard</h3>
+      <p>“Har ball, hisaab pakka” — a ball-by-ball cricket scoreboard for gully to T20 matches: tap 0–6, wicket, wide or no-ball and the live score, run rate, required rate, projected total and over-by-over chart update instantly, with a two-innings chase calculator, undo, keyboard scoring and saved-match history in localStorage.</p>
+      <div class="tags"><span class="tag">Ball-by-ball</span><span class="tag">Chase calculator</span><span class="tag">Over chart</span><span class="tag">localStorage</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/cricket-scoreboard/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/cricket-scoreboard" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="games-fun">
+      <div class="icon" aria-hidden="true">🎬</div>
+      <span class="cat">🎮 Games & Fun</span>
+      <h3>Movie Watchlist</h3>
+      <p>“What are we watching tonight?” — 24 hand-picked films with original poster art, a watchlist with star ratings and notes, mood filters, a taste profile, and a tonight-picker that decides for the group chat.</p>
+      <div class="tags"><span class="tag">Tonight-picker</span><span class="tag">Ratings &amp; notes</span><span class="tag">localStorage</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/movie-watchlist/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/movie-watchlist" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+    <div class="card reveal" data-category="games-fun">
+      <div class="icon" aria-hidden="true">🪐</div>
+      <span class="cat">🎮 Games & Fun</span>
+      <h3>Antariksh — Solar System Explorer</h3>
+      <p>“Kisi bhi planet pe tap karo” — a living animated solar system on canvas: 8 planets orbiting a glowing sun, tap any planet for its Hindi/English story, real distance/year/day/moons data and wow facts, with time-speed control, pause, labels and orbit toggles.</p>
+      <div class="tags"><span class="tag">Canvas animation</span><span class="tag">Interactive</span><span class="tag">Real space data</span><span class="tag">Mobile-first</span></div>
+      <div class="links">
+        <a href="https://siddhesh3586.github.io/solar-system-explorer/" target="_blank" rel="noopener">Live app →</a>
+        <a href="https://github.com/Siddhesh3586/solar-system-explorer" target="_blank" rel="noopener">Code</a>
       </div>
     </div>
   </div>
@@ -623,6 +699,24 @@
     if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
   }, {passive: true});
   updateBar();
+
+  /* category filters — same 6 categories as the GitHub profile */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var projectCards = document.querySelectorAll("#projectGrid .card");
+  var showing = document.getElementById("showing");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var n = 0;
+      projectCards.forEach(function(card){
+        var show = f === "all" || card.getAttribute("data-category") === f;
+        card.hidden = !show;
+        if (show) { n++; card.style.transitionDelay = "0ms"; card.classList.add("in"); }
+      });
+      showing.textContent = f === "all" ? "Showing all " + n + " projects" : "Showing " + n + " projects";
+    });
+  });
 })();
 </script>
 </body>
