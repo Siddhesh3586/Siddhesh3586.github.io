@@ -458,3 +458,147 @@ footer nav a:hover{color:#fff;background:rgba(124,58,237,.3)}
   .reveal{opacity:1;transform:none}
   .float-card,.scroll-down .sd-arrow{animation:none}
 }
+
+/* ============================================================
+   SIGNATURE ANIMATION LAYER (2026-12-24) — unique to this portfolio.
+   Transform/opacity only. No content is hidden by CSS here:
+   JS-off / CDN-fail / reduced-motion visitors see the full page.
+   ============================================================ */
+
+/* --- brief preloader (injected by JS only, once per session) --- */
+.sig-preloader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:radial-gradient(700px 420px at 50% 42%,rgba(124,58,237,.35),transparent 65%),#050208;
+  transition:opacity .45s var(--ease),visibility .45s}
+.sig-preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.sig-preloader .sig-logo{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;
+  font-size:2.6rem;font-weight:900;font-style:italic;color:#fff;
+  background:linear-gradient(140deg,#c084fc,var(--violet) 55%,#3b0764);
+  box-shadow:0 0 44px var(--glow);animation:sig-pulse 1s var(--spring) infinite alternate}
+.sig-preloader .sig-bar{width:150px;height:4px;border-radius:99px;margin:20px auto 0;overflow:hidden;
+  background:rgba(168,85,247,.22)}
+.sig-preloader .sig-bar i{display:block;height:100%;width:40%;border-radius:99px;
+  background:linear-gradient(90deg,var(--violet),#e9d5ff);animation:sig-load .8s var(--ease) infinite}
+@keyframes sig-pulse{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.05) rotate(3deg)}}
+@keyframes sig-load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+
+/* --- aurora particle canvas (JS-injected into .bg-art) --- */
+#sigParticles{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+
+/* --- cursor glow (desktop, JS-injected) --- */
+.sig-cursor{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;
+  pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(168,85,247,.16),rgba(124,58,237,.06) 45%,transparent 68%);
+  transform:translate(-50%,-50%)}
+.sig-cursor.on{opacity:1}
+
+/* --- scroll progress comet --- */
+.progress{height:4px;box-shadow:0 0 14px var(--glow)}
+.progress::after{content:"";position:absolute;right:-3px;top:50%;width:11px;height:11px;
+  border-radius:50%;transform:translateY(-50%);background:#e9d5ff;box-shadow:0 0 16px 4px var(--glow)}
+
+/* --- animated gradient accent + split-text chars --- */
+.hero h1 .accent{background:linear-gradient(100deg,#c084fc,#7c3aed 30%,#f0abfc 52%,#a855f7 72%,#c084fc);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sig-shine 5s linear infinite}
+@keyframes sig-shine{to{background-position:220% 0}}
+.sig-char{display:inline-block;will-change:transform,opacity}
+.hero h1{perspective:700px}
+
+/* --- rotating conic halo around portrait --- */
+.hero-visual::before{content:"";position:absolute;width:min(478px,94vw);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(216,180,254,.85) 78%,transparent 92%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  animation:sig-spin 7s linear infinite;pointer-events:none}
+.hero-visual::after{content:"";position:absolute;width:min(392px,80vw);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 180deg,transparent 0 70%,rgba(168,85,247,.55) 86%,transparent 96%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:sig-spin-rev 11s linear infinite;pointer-events:none}
+@keyframes sig-spin{to{transform:rotate(360deg)}}
+@keyframes sig-spin-rev{to{transform:rotate(-360deg)}}
+.ring{animation:sig-ring-breathe 4.6s ease-in-out infinite}
+@keyframes sig-ring-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+/* --- button sheen sweep + nav polish --- */
+.btn,.nav-cta,.celebrate-btn,.filter-btn{position:relative;overflow:hidden}
+.btn::after,.nav-cta::after,.celebrate-btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;
+  width:45%;transform:skewX(-22deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transition:left .55s var(--ease)}
+.btn:hover::after,.nav-cta:hover::after,.celebrate-btn:hover::after{left:125%}
+.brand-mark{transition:transform .5s var(--spring)}
+.brand:hover .brand-mark{transform:rotate(-9deg) scale(1.1)}
+.nav{transition:box-shadow .35s,background .35s}
+.nav.sig-scrolled{background:rgba(10,4,24,.94);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 44px rgba(124,58,237,.4)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:50%;bottom:7px;width:5px;height:5px;border-radius:50%;
+  background:#e9d5ff;transform:translateX(-50%) scale(0);transition:transform .3s var(--spring)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:translateX(-50%) scale(1)}
+
+/* --- signature marquee --- */
+.signature-marquee{margin-top:26px;overflow:hidden;border:1px solid var(--line-soft);border-radius:999px;
+  background:linear-gradient(90deg,rgba(76,29,149,.5),rgba(18,7,38,.85),rgba(76,29,149,.5));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:sig-marquee 26s linear infinite}
+.signature-marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{white-space:nowrap;padding:13px 0;font-weight:850;letter-spacing:.16em;font-size:.84rem;
+  color:#e9d5ff;text-shadow:0 0 14px rgba(168,85,247,.65)}
+@keyframes sig-marquee{to{transform:translateX(-50%)}}
+
+/* --- milestone shimmer --- */
+.milestone-fill{position:relative;overflow:hidden}
+.milestone-fill::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%);
+  background-size:220% 100%;animation:sig-shine 2.6s linear infinite}
+.milestone-badge{animation:sig-badge 2.8s ease-in-out infinite}
+@keyframes sig-badge{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* --- 3D tilt + spotlight cards (JS sets --mx/--my + transform) --- */
+.card,.repo-card,.thumb,.skill-tile,.stat{--mx:50%;--my:50%}
+.card::before,.repo-card::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(300px circle at var(--mx) var(--my),rgba(192,132,252,.22),transparent 62%)}
+.card:hover::before,.repo-card:hover::before{opacity:1}
+.repo-card{position:relative;overflow:hidden}
+.sig-tilt{transition:transform .16s ease-out,border-color .3s,box-shadow .3s;will-change:transform}
+.card .icon{display:inline-block;transition:transform .35s var(--spring)}
+.card:hover .icon{transform:translateY(-4px) scale(1.18) rotate(-6deg)}
+
+/* --- section heading underline sweep (JS adds .sig-in) --- */
+.section-head h2,.projects-top h2,.about-main h2,.bento h2{position:relative;display:inline-block}
+.section-head h2::after,.projects-top h2::after,.about-main h2::after,.bento h2::after{
+  content:"";position:absolute;left:0;bottom:-7px;height:4px;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--violet),#e9d5ff,transparent);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease) .12s}
+.sig-in .section-head h2::after,.section-head.sig-in h2::after,
+.projects-top.sig-in h2::after,.about-main.sig-in h2::after,.bento .sig-in h2::after,
+h2.sig-in::after{transform:scaleX(1)}
+
+/* --- carousel cover life --- */
+.slide-cover .cover-icon{animation:sig-cover-float 4.4s ease-in-out infinite}
+@keyframes sig-cover-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.thumb.active .t-icon{animation:sig-badge 2.2s ease-in-out infinite}
+
+/* --- mobile: keep it light, no heavy effects --- */
+@media (max-width:860px){
+  .sig-cursor{display:none}
+  #sigParticles{opacity:.55}
+  .marquee-track{animation-duration:19s}
+  .hero-visual::before{width:min(392px,92vw)}
+  .hero-visual::after{width:min(326px,78vw)}
+  .float-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,.hero h1 .accent,.hero-visual::before,.hero-visual::after,.ring,
+  .milestone-fill::after,.milestone-badge,.slide-cover .cover-icon,.thumb.active .t-icon,
+  .sig-preloader .sig-logo,.sig-preloader .sig-bar i{animation:none!important}
+  .hero h1 .accent{color:var(--purple);background:none;-webkit-background-clip:initial;background-clip:initial}
+  .section-head h2::after,.projects-top h2::after,.about-main h2::after,.bento h2::after{transform:scaleX(1)}
+}
+
+/* split chars inside gradient accent need their own clip */
+.hero h1 .accent .sig-char{background:linear-gradient(100deg,#c084fc,#a855f7 55%,#f0abfc);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.hero h1 .accent .sig-char{background:none;color:var(--purple)}}
