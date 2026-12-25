@@ -602,3 +602,95 @@ h2.sig-in::after{transform:scaleX(1)}
 .hero h1 .accent .sig-char{background:linear-gradient(100deg,#c084fc,#a855f7 55%,#f0abfc);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){.hero h1 .accent .sig-char{background:none;color:var(--purple)}}
+
+/* ============================================================
+   LEVEL 2 ANIMATION SYSTEM (2026-12-26) — Lenis + Three.js +
+   scramble + border-beam + spotlight. Transform/opacity only,
+   nothing hidden by CSS, reduced-motion kills it all.
+   ============================================================ */
+/* Lenis recommended base (only applies when JS adds .lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Three.js hero orb (JS-injected behind portrait) */
+.sig3d{position:absolute;inset:-6% -4%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.sig3d.on{opacity:.95}
+.sig3d canvas{display:block;width:100%;height:100%}
+.hero-visual .portrait{z-index:1}
+.hero-visual .ring{z-index:0}
+
+/* Border beam (Magic-UI style) on milestone + featured slide */
+.milestone::before,.slide::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--beam-a,0deg),transparent 0 78%,#e9d5ff 88%,#a855f7 94%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:sig-beam 5.5s linear infinite}
+@property --beam-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes sig-beam{to{--beam-a:360deg}}
+.slide{position:relative}
+
+/* Animated grid backdrop in bento (skills / journey / contact) */
+.bento .panel{position:relative;overflow:hidden}
+.bento .panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(168,85,247,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,.07) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(520px 340px at 50% 0%,#000,transparent 78%);
+          mask-image:radial-gradient(520px 340px at 50% 0%,#000,transparent 78%);
+  animation:sig-grid-drift 14s linear infinite}
+@keyframes sig-grid-drift{to{background-position:34px 34px,34px 34px}}
+.bento .panel>*{position:relative;z-index:1}
+/* mouse spotlight in bento (JS sets --mx/--my) */
+.bento .panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(192,132,252,.16),transparent 62%)}
+.bento .panel:hover::after{opacity:1}
+
+/* scramble headings keep layout stable */
+.sig-scramble{font-variant-numeric:tabular-nums}
+
+/* nav active indicator (JS-injected pill that slides) */
+.nav-links{position:relative}
+.sig-nav-pill{position:absolute;top:50%;left:0;height:44px;border-radius:999px;z-index:0;
+  background:linear-gradient(135deg,#9333ea,var(--violet));box-shadow:0 8px 22px rgba(147,51,234,.5);
+  transform:translateY(-50%);transition:transform .45s var(--spring),width .45s var(--spring),opacity .3s;
+  opacity:0;pointer-events:none}
+.nav-links.sig-pill-on .sig-nav-pill{opacity:1}
+.nav-links.sig-pill-on a{position:relative;z-index:1}
+.nav-links.sig-pill-on a.active{background:transparent;box-shadow:none}
+
+/* micro-interactions: ripple, link sweep, card lift */
+.sig-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);
+  transform:translate(-50%,-50%) scale(0);animation:sig-ripple .6s var(--ease) forwards}
+@keyframes sig-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+footer nav a,.card-links a,.repo-links a{position:relative}
+footer nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--purple),transparent);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .35s var(--ease)}
+footer nav a:hover::after{transform:scaleX(1)}
+.card{transition:transform .3s var(--spring),border-color .3s,box-shadow .35s}
+.card:hover{box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 34px rgba(147,51,234,.35)}
+.progress{filter:drop-shadow(0 0 6px var(--glow))}
+
+/* back-to-top progress ring (JS sets --top-p 0..1) */
+.to-top{position:relative;background:
+  conic-gradient(var(--purple) calc(var(--top-p,0)*1turn),rgba(76,29,149,.45) 0)}
+.to-top::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#1b0738;z-index:-1}
+.to-top{isolation:isolate}
+
+/* mobile menu polish */
+.mobile-menu{transition:opacity .35s var(--ease),transform .45s var(--spring)}
+.mobile-menu a{transition:background .25s,transform .35s var(--spring)}
+
+@media (max-width:860px){
+  .sig3d{inset:-2% -8%}
+  .bento .panel::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .milestone::before,.slide::before,.bento .panel::before,.sig-ripple{animation:none!important}
+  .sig3d{display:none}
+  .sig-nav-pill{transition:none}
+}

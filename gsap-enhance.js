@@ -361,3 +361,301 @@
     }
   });
 })();
+
+/* ============================================================
+   LEVEL 2 (2026-12-26): Lenis smooth scroll + Three.js hero orb
+   + heading scramble + nav pill + ripple + parallax storytelling.
+   Chosen tech only: GSAP (already) + Lenis + Three.js. Motion/
+   Anime duplicate GSAP; Rive/Lottie/Spline/React-Bits/Magic-UI
+   need assets/React — their *patterns* (border-beam, spotlight,
+   marquee) are hand-built in CSS instead. Every piece no-ops
+   cleanly if its CDN fails; reduced-motion = full no-op.
+   ============================================================ */
+(function () {
+  "use strict";
+  if (typeof window === "undefined" || window.__sigLevel2) return;
+  window.__sigLevel2 = true;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  var small = Math.min(window.innerWidth, window.innerHeight) < 640;
+  var gsap = window.gsap || null;
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  ready(function () {
+    /* ---------- Lenis smooth scrolling ---------- */
+    var lenis = null;
+    try {
+      if (window.Lenis) {
+        lenis = new window.Lenis({
+          duration: 1.12, smoothWheel: true, syncTouch: false, /* native touch on mobile */
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }
+        });
+        window.__lenis = lenis;
+        if (gsap && window.ScrollTrigger) {
+          lenis.on("scroll", window.ScrollTrigger.update);
+          gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          var rafLoop = function (t) { lenis.raf(t); window.requestAnimationFrame(rafLoop); };
+          window.requestAnimationFrame(rafLoop);
+        }
+        /* anchors through Lenis (fallback: native, untouched) */
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+          if (!a) return;
+          var id = a.getAttribute("href");
+          if (!id || id.length < 2) return;
+          var target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -92, duration: 1.25 });
+          if (window.history && history.replaceState) history.replaceState(null, "", id);
+        });
+        /* back-to-top through Lenis, ahead of script.js handler */
+        document.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("#toTopBtn")) {
+            e.preventDefault(); e.stopPropagation();
+            lenis.scrollTo(0, { duration: 1.3 });
+          }
+        }, true);
+      }
+    } catch (err) { lenis = null; /* native scroll remains */ }
+
+    /* ---------- Three.js wireframe orb behind portrait (lazy) ---------- */
+    (function orb() {
+      var host = document.querySelector(".hero-visual");
+      if (!host) return;
+      function init() {
+        if (!window.THREE) return; /* aurora fallback stays */
+        try {
+          var wrap = document.createElement("div");
+          wrap.className = "sig3d"; wrap.setAttribute("aria-hidden", "true");
+          host.insertBefore(wrap, host.firstChild);
+          var renderer = new window.THREE.WebGLRenderer({ alpha: true, antialias: !small });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
+          wrap.appendChild(renderer.domElement);
+          var scene = new window.THREE.Scene();
+          var camera = new window.THREE.PerspectiveCamera(42, 1, 0.1, 100);
+          camera.position.z = 7.2;
+          var group = new window.THREE.Group(); scene.add(group);
+          var ico = new window.THREE.Mesh(
+            new window.THREE.IcosahedronGeometry(2.35, small ? 0 : 1),
+            new window.THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: 0.34 }));
+          var knot = new window.THREE.Mesh(
+            new window.THREE.TorusKnotGeometry(1.55, 0.045, small ? 90 : 160, 8),
+            new window.THREE.MeshBasicMaterial({ color: 0xe9d5ff, transparent: true, opacity: 0.5 }));
+          var ringM = new window.THREE.Mesh(
+            new window.THREE.TorusGeometry(2.85, 0.016, 8, small ? 90 : 140),
+            new window.THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.55 }));
+          ringM.rotation.x = Math.PI / 2.35;
+          group.add(ico); group.add(knot); group.add(ringM);
+          /* star points */
+          var n = small ? 140 : 320, pos = new Float32Array(n * 3);
+          for (var i = 0; i < n; i++) {
+            var r = 3.1 + Math.random() * 1.6, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+            pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+            pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+            pos[i * 3 + 2] = r * Math.cos(ph) * 0.55;
+          }
+          var pg = new window.THREE.BufferGeometry();
+          pg.setAttribute("position", new window.THREE.BufferAttribute(pos, 3));
+          group.add(new window.THREE.Points(pg,
+            new window.THREE.PointsMaterial({ color: 0xd8b4fe, size: 0.035, transparent: true, opacity: 0.8 })));
+          function size() {
+            var w = wrap.clientWidth || 420, h = wrap.clientHeight || 460;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h; camera.updateProjectionMatrix();
+          }
+          size();
+          var rT = null;
+          window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(size, 160); }, { passive: true });
+          var mx = 0, my = 0, tx = 0, ty = 0, visible = true, raf = null, last = 0;
+          if (fine) {
+            var hero = document.querySelector(".hero");
+            if (hero) hero.addEventListener("pointermove", function (e) {
+              var r = hero.getBoundingClientRect();
+              tx = ((e.clientX - r.left) / r.width - 0.5) * 0.55;
+              ty = ((e.clientY - r.top) / r.height - 0.5) * 0.4;
+            }, { passive: true });
+          }
+          function frame(t) {
+            raf = window.requestAnimationFrame(frame);
+            if (t - last < (small ? 33 : 16)) return;
+            last = t;
+            mx += (tx - mx) * 0.045; my += (ty - my) * 0.045;
+            ico.rotation.y += 0.0028; ico.rotation.x += 0.0012;
+            knot.rotation.y -= 0.004; knot.rotation.z += 0.0016;
+            ringM.rotation.z += 0.002;
+            group.rotation.y = mx; group.rotation.x = my;
+            group.position.y = Math.sin(t * 0.0007) * 0.12;
+            renderer.render(scene, camera);
+          }
+          function start() { if (!raf && visible && !document.hidden) raf = window.requestAnimationFrame(frame); }
+          function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = null; } }
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (en) {
+              visible = en[0].isIntersecting; visible ? start() : stop();
+            }, { threshold: 0.02 }).observe(host);
+          }
+          document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+          start();
+          requestAnimationFrame(function () { wrap.classList.add("on"); });
+          var aurora = document.getElementById("sigParticles");
+          if (aurora) aurora.style.opacity = small ? "0.4" : "0.6"; /* dim, orb leads */
+        } catch (err) { /* WebGL unavailable: aurora + halos remain */ }
+      }
+      if ("requestIdleCallback" in window) window.requestIdleCallback(init, { timeout: 1800 });
+      else setTimeout(init, 650);
+    })();
+
+    /* ---------- Heading scramble / decode (once, accessible) ---------- */
+    (function scramble() {
+      if (!("IntersectionObserver" in window)) return;
+      var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#<>/\\=+*";
+      var heads = document.querySelectorAll(".section-head h2, .projects-top h2, .about-main h2, .bento h2, .start-here h2");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var el = en.target;
+          /* only scramble plain-text nodes; keep accent spans intact */
+          var nodes = [];
+          (function walk(n) {
+            Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+              if (c.nodeType === 3 && c.textContent.trim()) nodes.push(c);
+              else if (c.nodeType === 1 && c.tagName !== "BR") walk(c);
+            });
+          })(el);
+          if (!nodes.length) return;
+          el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+          el.classList.add("sig-scramble");
+          var originals = nodes.map(function (n) { return n.textContent; });
+          var start = null, DUR = 720;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / DUR, 1);
+            nodes.forEach(function (node, ni) {
+              var orig = originals[ni], out = "";
+              for (var i = 0; i < orig.length; i++) {
+                var ch = orig[i];
+                if (ch === " " || ch === "\n") { out += ch; continue; }
+                var revealAt = (i / Math.max(orig.length, 1)) * 0.75;
+                out += p >= revealAt + 0.25 ? ch : CHARS[Math.floor(Math.random() * CHARS.length)];
+              }
+              node.textContent = out;
+            });
+            if (p < 1) window.requestAnimationFrame(step);
+            else nodes.forEach(function (node, ni) { node.textContent = originals[ni]; });
+          }
+          window.requestAnimationFrame(step);
+          setTimeout(function () { /* safety: always restore */
+            nodes.forEach(function (node, ni) { node.textContent = originals[ni]; });
+          }, DUR + 500);
+        });
+      }, { threshold: 0.45 });
+      heads.forEach(function (h) { io.observe(h); });
+    })();
+
+    /* ---------- Sliding nav active pill ---------- */
+    (function navPill() {
+      var links = document.querySelector(".nav-links");
+      if (!links || !fine) return;
+      var pill = document.createElement("span");
+      pill.className = "sig-nav-pill"; pill.setAttribute("aria-hidden", "true");
+      links.insertBefore(pill, links.firstChild);
+      function place() {
+        var active = links.querySelector("a.active");
+        if (!active || !active.offsetWidth) { links.classList.remove("sig-pill-on"); return; }
+        pill.style.width = active.offsetWidth + "px";
+        pill.style.transform = "translate(" + active.offsetLeft + "px,-50%)";
+        links.classList.add("sig-pill-on");
+      }
+      place();
+      if ("MutationObserver" in window) {
+        new MutationObserver(place).observe(links, { attributes: true, subtree: true, attributeFilter: ["class"] });
+      }
+      window.addEventListener("resize", place, { passive: true });
+      setTimeout(place, 600);
+    })();
+
+    /* ---------- Bento spotlight tracking ---------- */
+    if (fine) {
+      document.querySelectorAll(".bento .panel").forEach(function (panel) {
+        panel.addEventListener("pointermove", function (e) {
+          var r = panel.getBoundingClientRect();
+          panel.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+          panel.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        }, { passive: true });
+      });
+    }
+
+    /* ---------- Button ripple ---------- */
+    document.addEventListener("pointerdown", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".btn, .nav-cta, .celebrate-btn, .filter-btn") : null;
+      if (!btn) return;
+      var r = btn.getBoundingClientRect();
+      var d = Math.max(r.width, r.height) * 2.1;
+      var rip = document.createElement("span");
+      rip.className = "sig-ripple"; rip.setAttribute("aria-hidden", "true");
+      rip.style.width = rip.style.height = d + "px";
+      rip.style.left = (e.clientX - r.left) + "px";
+      rip.style.top = (e.clientY - r.top) + "px";
+      btn.appendChild(rip);
+      setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 650);
+    }, { passive: true });
+
+    /* ---------- Back-to-top progress ring ---------- */
+    (function topRing() {
+      var btn = document.getElementById("toTopBtn");
+      if (!btn) return;
+      var ticking = false;
+      function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        btn.style.setProperty("--top-p", max > 0 ? Math.min(window.scrollY / max, 1).toFixed(3) : 0);
+        ticking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    /* ---------- Scroll storytelling parallax (GSAP) ---------- */
+    if (gsap && window.ScrollTrigger) {
+      var ST = window.ScrollTrigger;
+      /* hero layers drift at different speeds on scroll-out */
+      [[".float-card.fc-code", -90], [".float-card.fc-dream", -64],
+       [".hero-stats", 34], [".scroll-down", 50]].forEach(function (pair) {
+        var el = document.querySelector(pair[0]);
+        if (!el) return;
+        gsap.to(el, { y: pair[1], ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.7 } });
+      });
+      /* section headings slide + clip reveal */
+      document.querySelectorAll(".section-head h2, .projects-top h2").forEach(function (h) {
+        gsap.from(h, { y: 44, autoAlpha: 0, clipPath: "inset(0 0 100% 0)", duration: 0.95, ease: "power3.out",
+          scrollTrigger: { trigger: h, start: "top 90%", once: true },
+          clearProps: "transform,opacity,visibility,clipPath" });
+      });
+      /* featured cover parallax */
+      var cover = document.querySelector(".slide-cover");
+      if (cover) gsap.fromTo(cover, { backgroundPosition: "50% 0%" }, { backgroundPosition: "50% 100%", ease: "none",
+        scrollTrigger: { trigger: cover, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+      var coverIcon = document.querySelector(".slide-cover .cover-icon");
+      if (coverIcon) gsap.to(coverIcon, { y: -26, ease: "none",
+        scrollTrigger: { trigger: ".carousel", start: "top bottom", end: "bottom top", scrub: 0.8 } });
+      /* stats stagger pop */
+      [".hero-stats .stat", ".about-stat"].forEach(function (sel) {
+        var stats = document.querySelectorAll(sel);
+        if (stats.length) gsap.from(stats, { y: 26, scale: 0.94, autoAlpha: 0, duration: 0.7, stagger: 0.09,
+          ease: "back.out(1.8)", scrollTrigger: { trigger: stats[0], start: "top 94%", once: true },
+          clearProps: "transform,opacity,visibility" });
+      });
+      setTimeout(function () { ST.refresh(); }, 900);
+    }
+  });
+})();

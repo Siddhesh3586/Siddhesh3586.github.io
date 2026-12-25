@@ -1121,6 +1121,12 @@
   <!-- GSAP premium animations (safe layer: no-op if CDN/reduced-motion) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- Level 2 (2026-12-26): Lenis smooth scroll + Three.js hero orb.
+       Daily builds: keep these two tags above gsap-enhance.js when
+       replacing index.html, or Level 2 quietly falls back to native
+       scroll + aurora (nothing breaks either way). -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="gsap-enhance.js" defer></script>
 </body>
 </html>
